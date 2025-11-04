@@ -1,0 +1,706 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhishek SCC - MCQ Practice Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .topic-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .topic-btn {
+            background: white;
+            border: none;
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .topic-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .topic-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            animation: slideIn 0.5s ease;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .question-number {
+            font-size: 1.1em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .progress-text {
+            color: #999;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            padding: 18px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .option.correct {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .option.incorrect {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+
+        .option-letter {
+            font-weight: bold;
+            margin-right: 15px;
+            min-width: 30px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            animation: zoomIn 0.5s ease;
+        }
+
+        .result-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .result-score {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .result-message {
+            font-size: 1.5em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .score-breakdown {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .score-value.correct { color: #28a745; }
+        .score-value.incorrect { color: #dc3545; }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .explanation {
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .explanation-title {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .quiz-card { padding: 25px; }
+            .controls { flex-direction: column; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Abhishek SCC</h1>
+            <p class="tagline">Master Your MCQs • Ace Your Exams</p>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-number" id="totalQuestions">29</div>
+                <div class="stat-label">Total Questions</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="attempted">0</div>
+                <div class="stat-label">Attempted</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="accuracy">0%</div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+        </div>
+
+        <div id="topicSelection">
+            <div class="topic-selector">
+                <button class="topic-btn" onclick="startQuiz('tsd')">
+                    <div class="topic-icon">🧭</div>
+                    <div>Time, Speed & Distance</div>
+                    <small>5 Questions</small>
+                </button>
+                <button class="topic-btn" onclick="startQuiz('mensuration')">
+                    <div class="topic-icon">📐</div>
+                    <div>Mensuration</div>
+                    <small>10 Questions</small>
+                </button>
+                <button class="topic-btn" onclick="startQuiz('unit')">
+                    <div class="topic-icon">🔢</div>
+                    <div>Unit Digit & Remainder</div>
+                    <small>7 Questions</small>
+                </button>
+                <button class="topic-btn" onclick="startQuiz('all')">
+                    <div class="topic-icon">🎓</div>
+                    <div>All Topics</div>
+                    <small>29 Questions</small>
+                </button>
+            </div>
+        </div>
+
+        <div id="quizSection" class="hidden">
+            <div class="quiz-card">
+                <div class="question-header">
+                    <span class="question-number" id="questionNumber">Question 1</span>
+                    <span class="progress-text" id="progressText">1 of 5</span>
+                </div>
+                <div class="question-text" id="questionText"></div>
+                <div class="options" id="optionsContainer"></div>
+                <div class="explanation" id="explanation">
+                    <div class="explanation-title">✅ Correct Answer:</div>
+                    <div id="explanationText"></div>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-secondary" onclick="previousQuestion()">← Previous</button>
+                    <button class="btn btn-primary" id="submitBtn" onclick="submitAnswer()">Submit Answer</button>
+                    <button class="btn btn-primary hidden" id="nextBtn" onclick="nextQuestion()">Next →</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="resultSection" class="hidden">
+            <div class="result-card">
+                <div class="result-icon" id="resultIcon">🎉</div>
+                <div class="result-score" id="resultScore">0/0</div>
+                <div class="result-message" id="resultMessage">Great Job!</div>
+                <div class="score-breakdown">
+                    <div class="score-item">
+                        <div class="score-value correct" id="correctCount">0</div>
+                        <div class="stat-label">Correct</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-value incorrect" id="incorrectCount">0</div>
+                        <div class="stat-label">Incorrect</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-value" id="percentageScore">0%</div>
+                        <div class="stat-label">Score</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="restartQuiz()">Try Another Topic</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = {
+            tsd: [
+                {
+                    q: "Aman covered the first 60% of his journey at his usual speed, 60% of the remaining at 40% of his usual speed, and the remaining at 80% of his usual speed. Due to this variation, he is late by 4 hours. If the total distance covered by Aman is 250 km, find his usual speed (km/h).",
+                    options: ["50 km/h", "40 km/h", "55 km/h", "25 km/h", "None of these"],
+                    answer: 1
+                },
+                {
+                    q: "Hritik & Rakesh are brothers whose working places are located at distances of 50 km and 60 km respectively from their home. Both start at the same time from home every day and reach their respective offices exactly at 10 a.m. When they decided to swap workplaces for a day, Hritik started 20 minutes earlier than Rakesh. If both reached on time, what is the speed of Rakesh?",
+                    options: ["36 km/h", "60 km/h", "54 km/h", "66 km/h", "None of these"],
+                    answer: 2
+                },
+                {
+                    q: "A man travels at (S + 10) km/h and takes (T – 1) hours to cover distance D. If he travels at (S – 15) km/h, he takes (T + 2) hours to cover D. If he travels at (S + 60) km/h, he takes (T – 4) hours to cover D. Which of the following can be calculated from the above information?",
+                    options: ["Only S", "Only T", "Only S and T", "All S, T, and D", "None"],
+                    answer: 3
+                },
+                {
+                    q: "Yogesh was travelling on one side of the Outer Ring Road at a constant speed of 105 km/h in his car, while Gaurav was travelling at a constant speed of 75 km/h in the opposite direction. When they crossed each other, Yogesh decided to take a U-turn and meet him again. But before taking the U-turn, Yogesh had to travel for another 5 minutes. How long will it take for Yogesh to meet Gaurav again? (Assume U-turn time is negligible.)",
+                    options: ["30 min", "32 min", "28 min", "35 min", "37 min"],
+                    answer: 2
+                },
+                {
+                    q: "A tiger running towards an open cave (open from both sides) saw a goat standing at a distance of 37.5% from the entrance of the cave. When the tiger roared, the goat started running. If the goat ran towards the entrance, the tiger caught it at the entrance, and if the goat ran towards the exit, the tiger caught it at the exit. Find the ratio of the speed of tiger to goat.",
+                    options: ["4:1", "1:5", "1:3", "Cannot be determined", "None of these"],
+                    answer: 0
+                }
+            ],
+            mensuration: [
+                {
+                    q: "Quantity I: Area of a square inside a rectangle is 2/5 of the area of the rectangle. Find the % by which the length of the rectangle is more than its breadth. Quantity II: A pair of opposite sides of a square when increased by 15 cm, increases the area by 600 cm². Find the % increase in area.",
+                    options: ["Quantity I > Quantity II", "Quantity I < Quantity II", "Quantity I = Quantity II", "No relation", "None"],
+                    answer: 0
+                },
+                {
+                    q: "The ratio of total surface area of a cylinder and a sphere is 3:4. If the radius of the cylinder equals the radius of the sphere, find what percentage the volume of the cylinder is of the sphere.",
+                    options: ["33⅓%", "25%", "16⅔%", "37.5%", "75%"],
+                    answer: 3
+                },
+                {
+                    q: "Ratio of length to breadth of a rectangle is 16:15. If its perimeter is 186 cm and 33.33% of breadth equals the height of a cone, and 33.33% of length equals the diameter of the cone, then find the curved surface area of the cone (approx).",
+                    options: ["490 cm²", "520 cm²", "640 cm²", "427 cm²", "486 cm²"],
+                    answer: 1
+                },
+                {
+                    q: "A cylindrical tank with radius 21 cm and height 10 cm is filled up to 4/5 of its capacity with alcohol. If the alcohol is poured into 30 cuboidal flasks of length 7 cm and breadth 3 cm each, find the height of each flask.",
+                    options: ["16.6 cm", "16.7 cm", "17 cm", "17.6 cm", "22 cm"],
+                    answer: 1
+                },
+                {
+                    q: "Four circles having equal radii are drawn with centers at the four corners of a square. Each circle touches the two adjacent circles. If the remaining area of the square is 1512 cm², what is the radius of each circle?",
+                    options: ["14", "1.4", "35", "21", "42"],
+                    answer: 0
+                },
+                {
+                    q: "The length and breadth of a rectangular park are 90 m and 60 m respectively. In the middle, there are two roads of width 5 m each intersecting each other. If the roads are to be paved with 50 cm × 50 cm stones, how many stones will be required?",
+                    options: ["2500", "2900", "2700", "2800"],
+                    answer: 2
+                },
+                {
+                    q: "The area of a trapezium is 494 cm². The perpendicular distance between its parallel sides is 19 cm and the difference in their lengths is 4 cm. Find the lengths of the parallel sides.",
+                    options: ["33 cm and 29 cm", "28 cm and 24 cm", "30 cm and 26 cm", "24 cm and 20 cm"],
+                    answer: 2
+                },
+                {
+                    q: "A person purchased two adjacent plots -- one rectangular and the other square -- and combined them into a single new plot. The breadth of the rectangle equals the side of the square. The total fencing cost of the new plot is ₹980 at ₹10/m. Find the side of the square if the length of the rectangle is 20 m.",
+                    options: ["12 m", "13 m", "13.5 m", "14.5 m", "11.5 m"],
+                    answer: 1
+                },
+                {
+                    q: "The sum of the volumes of a cylinder (S) and a cone (C) is 12320 cm³, and both have the same height of 20 cm. If the radius of the cone is 21 cm, find the ratio of the radius of S to the radius of C.",
+                    options: ["3:2", "1:3", "2:5", "3:5", "None"],
+                    answer: 0
+                },
+                {
+                    q: "Inside a square plot, a circular garden is developed which exactly fits inside the square. The diameter of the garden equals the side of the square plot, which is 84 m. What is the area of the space left out in the square plot after developing the garden?",
+                    options: ["680 m²", "1050 m²", "840 m²", "1512 m²", "None"],
+                    answer: 3
+                }
+            ],
+            unit: [
+                {
+                    q: "Quantity I: Unit digit of a number. Quantity II: Unit digit of another number. Compare both quantities.",
+                    options: ["Quantity I > Quantity II", "Quantity I < Quantity II", "Quantity I = Quantity II", "No relation", "Quantity I = Quantity II or No relation"],
+                    answer: 4
+                },
+                {
+                    q: "Find the remainder when a certain expression is divided by 125.",
+                    options: ["0", "25", "34", "59", "84"],
+                    answer: 2
+                },
+                {
+                    q: "Find the remainder when an expression is divided by 121.",
+                    options: ["1", "23", "67", "89", "100"],
+                    answer: 0
+                },
+                {
+                    q: "Find the remainder when an expression is divided by 125.",
+                    options: ["2", "3", "4", "5", "6"],
+                    answer: 1
+                },
+                {
+                    q: "What is the unit digit of the sum of first 119 whole numbers?",
+                    options: ["4", "2", "6", "0"],
+                    answer: 0
+                },
+                {
+                    q: "What is the unit digit of a given expression?",
+                    options: ["2", "4", "3", "7"],
+                    answer: 1
+                },
+                {
+                    q: "What is the unit digit of another expression?",
+                    options: ["2", "4", "6", "8"],
+                    answer: 2
+                }
+            ]
+        };
+
+        let currentTopic = '';
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let selectedOption = null;
+        let totalAttempted = 0;
+        let totalCorrect = 0;
+
+        function startQuiz(topic) {
+            currentTopic = topic;
+            currentIndex = 0;
+            userAnswers = [];
+            selectedOption = null;
+
+            if (topic === 'all') {
+                currentQuestions = [...questions.tsd, ...questions.mensuration, ...questions.unit];
+            } else {
+                currentQuestions = questions[topic];
+            }
+
+            document.getElementById('topicSelection').classList.add('hidden');
+            document.getElementById('quizSection').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = currentQuestions[currentIndex];
+            document.getElementById('questionNumber').textContent = `Question ${currentIndex + 1}`;
+            document.getElementById('progressText').textContent = `${currentIndex + 1} of ${currentQuestions.length}`;
+            document.getElementById('questionText').textContent = q.q;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = 'option';
+                optDiv.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + idx)}.</span><span>${opt}</span>`;
+                optDiv.onclick = () => selectOption(idx);
+                optionsContainer.appendChild(optDiv);
+            });
+
+            document.getElementById('submitBtn').classList.remove('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+            document.getElementById('explanation').classList.remove('show');
+            selectedOption = null;
+        }
+
+        function selectOption(idx) {
+            selectedOption = idx;
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                opt.classList.remove('selected');
+                if (i === idx) opt.classList.add('selected');
+            });
+        }
+
+        function submitAnswer() {
+            if (selectedOption === null) {
+                alert('Please select an option!');
+                return;
+            }
+
+            const q = currentQuestions[currentIndex];
+            const options = document.querySelectorAll('.option');
+            
+            userAnswers[currentIndex] = selectedOption;
+            
+            options.forEach((opt, i) => {
+                opt.onclick = null;
+                if (i === q.answer) {
+                    opt.classList.add('correct');
+                } else if (i === selectedOption) {
+                    opt.classList.add('incorrect');
+                }
+            });
+
+            document.getElementById('explanationText').textContent = q.options[q.answer];
+            document.getElementById('explanation').classList.add('show');
+            document.getElementById('submitBtn').classList.add('hidden');
+            document.getElementById('nextBtn').classList.remove('hidden');
+
+            updateStats();
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentQuestions.length - 1) {
+                currentIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                loadQuestion();
+            }
+        }
+
+        function updateStats() {
+            totalAttempted = userAnswers.filter(a => a !== undefined).length;
+            totalCorrect = userAnswers.reduce((acc, ans, idx) => {
+                return acc + (ans === currentQuestions[idx].answer ? 1 : 0);
+            }, 0);
+
+            document.getElementById('attempted').textContent = totalAttempted;
+            const accuracy = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+        }
+
+        function showResults() {
+            const incorrect = totalAttempted - totalCorrect;
+            const percentage = Math.round((totalCorrect / currentQuestions.length) * 100);
+
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+
+            document.getElementById('resultScore').textContent = `${totalCorrect}/${currentQuestions.length}`;
+            document.getElementById('correctCount').textContent = totalCorrect;
+            document.getElementById('incorrectCount').textContent = incorrect;
+            document.getElementById('percentageScore').textContent = percentage + '%';
+
+            if (percentage >= 80) {
+                document.getElementById('resultIcon').textContent = '🏆';
+                document.getElementById('resultMessage').textContent = 'Outstanding Performance!';
+            } else if (percentage >= 60) {
+                document.getElementById('resultIcon').textContent = '🎉';
+                document.getElementById('resultMessage').textContent = 'Great Job!';
+            } else {
+                document.getElementById('resultIcon').textContent = '💪';
+                document.getElementById('resultMessage').textContent = 'Keep Practicing!';
+            }
+        }
+
+        function restartQuiz() {
+            document.getElementById('resultSection').classList.add('hidden');
+            document.getElementById('topicSelection').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
